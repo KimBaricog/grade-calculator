@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grade calculator</title>
+    <style>
+      body {
+        margin: 0px;
+        background-color: antiquewhite;
+      }
+      header {
+        font-size: x-large;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: aqua;
+        height: 8vh;
+      }
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+      .inputs {
+        width: 70%;
+        background-color: hsl(121, 65%, 87%);
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0px 0px 5px;
+        border-radius: 5px;
+        margin-top: 20px;
+        padding: 10px;
+      }
+      .inputs input {
+        margin-bottom: 10px;
+      }
+      #studentName {
+        height: 5vh;
+      }
+      .inputs button {
+        background-color: green;
+        color: white;
+        padding: 7px 0px;
+        width: 20%;
+        margin-left: 40%;
+        cursor: pointer;
+      }
+      .studentAbout {
+        display: flex;
+      }
+      .studentAbout input {
+        width: 80%;
+      }
+      .inputs input[type="number"] {
+        height: 4vh;
+      }
+      .studentAbout input[type="text"] {
+        border: none;
+        background-color: transparent;
+        border-bottom: solid black;
+      }
+
+      .output {
+        display: flex;
+        font-size: x-large;
+      }
+      @media (max-width: 600px) {
+        .inputs button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 10px 70px;
+          margin-left: 25%;
+        }
+        .inputs input[type="number"] {
+          height: 6vh;
+        }
+        .studentAbout input[type="number"] {
+          height: 5vh;
+          width: 35%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Grades-Calculator</p>
+    </header>
+    <main>
+      <div class="inputs">
+        <div class="studentAbout">
+          <input id="studentName" type="text" placeholder="Students name..." />
+          <input id="goal" type="number" placeholder="Goal. e.g,. 75%" />
+        </div>
+        <input id="grade1" type="number" placeholder="Grade1" />
+        <input id="grade2" type="number" placeholder="Grade2" />
+        <input id="grade3" type="number" placeholder="Grade3" />
+        <input id="grade4" type="number" placeholder="Grade4" />
+        <input id="grade5" type="number" placeholder="Grade5" />
+        <button onclick="calculate()">Calculate</button>
+      </div>
+      <div class="output">
+        <p>Avarage:</p>
+        <p id="output" style="color: red"></p>
+      </div>
+
+      <script>
+        class Student {
+          #name;
+          #goal;
+          #grades;
+
+          constructor(name, goal, grades) {
+            this.#name = name;
+            this.#goal = goal;
+            this.#grades = grades;
+          }
+          calculateFinalGrade() {
+            return this.#grades.reduce((sum, g) => sum + g, 0) / 5;
+          }
+          isPassed() {
+            return this.calculateFinalGrade() >= this.#goal;
+          }
+          getName() {
+            return this.#name;
+          }
+        }
+
+        const studentName = document.getElementById("studentName");
+        const goal = document.getElementById("goal");
+
+        const grade1 = document.getElementById("grade1");
+        const grade2 = document.getElementById("grade2");
+        const grade3 = document.getElementById("grade3");
+        const grade4 = document.getElementById("grade4");
+        const grade5 = document.getElementById("grade5");
+
+        const output = document.getElementById("output");
+
+        function calculate() {
+          if (goal.value === "") {
+            goal.style.border = "solid red";
+          }
+          if (studentName.value === "") {
+            studentName.style.border = "solid red";
+
+            setTimeout(() => {
+              studentName.style.border = "";
+              goal.style.border = "";
+            }, 1000);
+          } else if (studentName.value && goal.value) {
+            const grades = [
+              Number(grade1.value),
+              Number(grade2.value),
+              Number(grade3.value),
+              Number(grade4.value),
+              Number(grade5.value),
+            ];
+
+            const student = new Student(
+              studentName.value,
+              Number(goal.value),
+              grades
+            );
+            const finalGrade = student.calculateFinalGrade();
+
+            if (student.isPassed()) {
+              output.style.color = "green";
+              output.innerHTML = `${finalGrade}% ${student.getName()} Passed`;
+            } else {
+              output.style.color = "red";
+              output.innerHTML = `${finalGrade}% ${student.getName()} Failed`;
+            }
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>
